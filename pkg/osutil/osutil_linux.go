@@ -112,3 +112,6 @@ func prolongPipe(r, w *os.File) {
 		syscall.Syscall(syscall.SYS_FCNTL, w.Fd(), syscall.F_SETPIPE_SZ, uintptr(sz))
 	}
 }
+
+func SetNewJob(cmd *exec.Cmd) {
+}

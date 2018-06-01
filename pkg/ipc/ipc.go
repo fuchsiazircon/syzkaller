@@ -586,6 +586,7 @@ func makeCommand(pid int, bin []string, config *Config, inFile *os.File, outFile
 	cmd.Dir = dir
 	cmd.Stdin = outrp
 	cmd.Stdout = inwp
+	osutil.SetNewJob(cmd)
 	if config.Flags&FlagDebug != 0 {
 		close(c.readDone)
 		cmd.Stderr = os.Stdout

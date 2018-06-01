@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"syscall"
+	"syscall/zx"
 )
 
 func HandleInterrupts(shutdown chan struct{}) {
@@ -46,4 +48,14 @@ func SandboxChown(file string) error {
 }
 
 func setPdeathsig(cmd *exec.Cmd) {
+}
+
+// setNewJob creates a new job to start the command in.
+// This prevents the default behavior (spawning a second process in the
+// same job as the manager), which thus prevents executor processes from
+// accidentally killing the manager's job.
+func SetNewJob(cmd *exec.Cmd) {
+	var job zx.Handle
+	zx.Sys_job_create(os.Job_default(), 0, &job)
+	cmd.SysProcAttr = &syscall.SysProcAttr {Job: job,}
 }

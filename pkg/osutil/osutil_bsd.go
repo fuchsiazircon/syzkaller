@@ -26,3 +26,6 @@ func SandboxChown(file string) error {
 
 func setPdeathsig(cmd *exec.Cmd) {
 }
+
+func SetNewJob(cmd *exec.Cmd) {
+}
