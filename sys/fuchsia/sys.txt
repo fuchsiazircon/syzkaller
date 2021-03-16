@@ -4,7 +4,7 @@
 # See https://fuchsia.googlesource.com/fuchsia/+/master/zircon/docs/syscalls.md
 
 include <zircon/syscalls.h>
-include <ddk/driver.h>
+include <lib/ddk/driver.h>
 
 syz_execute_func(text ptr[in, text[target]])
 
